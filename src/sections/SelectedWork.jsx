@@ -1,189 +1,189 @@
-import { motion } from 'framer-motion';
-import autismCard from '../assets/final_cards/autistem-card.png';
-import wealthifiedCard from '../assets/final_cards/wealthified-card.png';
-import homeMaintenanceCard from '../assets/final_cards/home-maintenance-card.png';
-import behanceCard from '../assets/final_cards/more-case-studies-card.png';
 import { Link } from 'react-router-dom';
+import autistemThumb from '../assets/homepage/project thumbnail - Autistem.png';
+import wealthifiedThumb from '../assets/homepage/project thumbnail - Wealthified.png';
+import homeMaintenanceThumb from '../assets/homepage/project thumbnail - Home maintenance.png';
+import moreCaseStudiesThumb from '../assets/homepage/project thumbnail - case studies.png';
 
-const RevealOnScroll = ({ children, delay = 0 }) => {
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 30 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-10%" }}
-      transition={{ duration: 0.6, ease: "easeOut", delay: delay / 1000 }}
-    >
-      {children}
-    </motion.div>
-  );
-};
+const BEHANCE_URL = 'https://www.behance.net/abinayakannan2';
+
+const ArrowUpRight = ({ className = 'w-4 h-4' }) => (
+  <svg
+    viewBox="0 0 16 16"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    aria-hidden="true"
+    className={className}
+  >
+    <path
+      d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5"
+      stroke="currentColor"
+      strokeWidth="1.6"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+  </svg>
+);
+
+const ProjectArrowButton = ({ to, label }) => (
+  <Link
+    to={to}
+    aria-label={label}
+    className="inline-flex items-center justify-center w-[64px] h-[42px] md:w-[68px] md:h-[44px] rounded-full bg-[#3B261C] text-white transition-colors duration-300 group-hover:bg-[#4D3326] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3B261C]"
+  >
+    <ArrowUpRight className="w-4 h-4 transition-transform duration-300 ease-in-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+  </Link>
+);
 
 const SelectedWork = () => {
   return (
-    <section id="work" className="w-full flex flex-col items-center pt-2 md:pt-[80px] pb-12 md:pb-[136px] bg-[#F8F7F4] md:bg-[#F8F7F4]">
-      {/* 1320px container + 60px padding */}
-      <div className="w-full max-w-[1320px] mx-auto px-[24px] md:px-[60px]">
-        <h2 className="text-[28px] md:text-[40px] font-medium leading-[1.4] text-[#2C2A28] tracking-wide mt-[64px] md:mt-0 mb-10 md:mb-[80px] text-left">Selected Work</h2>
+    <section
+      id="work"
+      aria-labelledby="selected-work-heading"
+      className="w-full bg-[#F7FAFA] pt-[64px] pb-[96px] sm:pt-[80px] sm:pb-[120px] md:pt-[108px] md:pb-[150px] min-[1680px]:pt-[126px] min-[1680px]:pb-[176px]"
+    >
+      <div className="portfolio-container">
+        <h2
+          id="selected-work-heading"
+          className="italic font-semibold text-[32px] sm:text-[36px] md:text-[42px] leading-[1.2] tracking-[-0.015em] text-[#101111] mb-10 sm:mb-12 md:mb-[64px]"
+        >
+          Selected Work
+        </h2>
 
-        <div className="flex flex-col gap-12 md:gap-[140px] w-full mx-auto">
-          
-          {/* Row 1: Autistem LLM - Image Left, Text Right */}
-          <RevealOnScroll delay={0}>
-            {/* MOBILE VIEW */}
-            <div className="md:hidden flex flex-col gap-6">
-               <div className="w-full rounded-[24px] overflow-hidden shadow-sm">
-                 <img src={autismCard} alt="Autistem" className="w-full h-auto object-contain block" />
-               </div>
-               <div className="flex flex-col items-start">
-                  <p className="text-[12px] text-gray-500 tracking-wide mb-2">Present · 2026</p>
-                  <h3 className="text-[28px] font-bold text-[#2C2A28] mb-3">Autistem LLM</h3>
-                  <p className="text-[16px] text-gray-500 leading-relaxed mb-6">Helping caregivers manage routines, records, schedules, and support networks in one secure place.</p>
-                  <Link to="/work/autistem" className="bg-[#613C15] hover:bg-[#4B2307] text-white rounded-full flex items-center justify-center w-[54px] h-[36px] transition-colors"><span className="text-xl leading-none font-light">→</span></Link>
-               </div>
+        <div className="flex flex-col gap-16 sm:gap-20 md:gap-[112px] min-[1680px]:gap-[132px]">
+          {/* Project 01 — Autistem LLM (Image left, Content right) */}
+          <article className="group grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 lg:gap-[88px] items-start">
+            <div className="md:col-span-7">
+              <Link
+                to="/work/autistem"
+                aria-label="View Autistem LLM case study"
+                className="block rounded-[22px] md:rounded-[28px] overflow-hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3B261C]"
+              >
+                <img
+                  src={autistemThumb}
+                  alt="Autistem LLM caregiving platform mobile screens"
+                  loading="lazy"
+                  className="w-full h-auto block transition-transform duration-[400ms] ease-in-out group-hover:scale-[1.04]"
+                />
+              </Link>
             </div>
 
-            {/* DESKTOP VIEW */}
-            <div className="hidden md:flex flex-row w-full justify-between items-center">
-              
-              {/* Left Image (approx 62%) */}
-              <div className="w-[62%] h-auto rounded-[32px] relative group cursor-pointer md:hover:-translate-y-1.5 md:hover:scale-[1.02] md:hover:shadow-2xl transition-all duration-250">
-                <Link to="/work/autistem" className="block w-full h-auto flex items-center justify-center">
-                  <img src={autismCard} alt="Autistem LLM" className="w-full h-auto object-contain block rounded-[32px] shadow-sm" style={{ imageRendering: 'auto' }} />
-                </Link>
-              </div>
-
-              {/* Right Text (approx 32%) */}
-              <div className="w-[32%] flex flex-col items-start justify-center">
-                <p className="text-[13px] text-gray-500 tracking-wide mb-3">Present · 2026</p>
-                <h3 className="text-[32px] font-bold text-[#2C2A28] mb-4">Autistem LLM</h3>
-                <p className="text-[18px] text-gray-500 leading-relaxed mb-8">
-                  Helping caregivers manage routines, records, schedules, and support networks in one secure place.
-                </p>
-                <Link to="/work/autistem" className="group/btn bg-[#613C15] hover:bg-[#4B2307] text-[#FFF8DC] rounded-full w-[64px] h-[40px] transition-all duration-300 flex items-center justify-center shadow-sm md:hover:scale-105">
-                  <span className="text-xl leading-none font-light md:group-hover/btn:translate-x-1 transition-transform duration-[250ms]">→</span>
-                </Link>
-              </div>
+            <div className="md:col-span-5 flex flex-col items-start md:pt-[36px] lg:pt-[52px]">
+              <p className="text-[13px] md:text-[14px] font-normal text-[#585858] tracking-[0.01em] mb-3 md:mb-4">
+                Present - 2026
+              </p>
+              <h3 className="text-[28px] sm:text-[30px] md:text-[32px] font-semibold text-[#2C2A28] leading-[1.2] tracking-[-0.01em] mb-4">
+                Autistem LLM
+              </h3>
+              <p className="text-[17px] sm:text-[19px] md:text-[21px] lg:text-[23px] font-normal text-[#555555] leading-[1.48] mb-7 md:mb-8 max-w-[400px]">
+                An AI-powered caregiving platform that helps caregivers manage daily routines, health records,
+                schedules, and support networks in one secure place.
+              </p>
+              <ProjectArrowButton to="/work/autistem" label="Open Autistem LLM case study" />
             </div>
-          </RevealOnScroll>
+          </article>
 
-
-          {/* Row 2: Wealthified - Text Left, Image Right */}
-          <RevealOnScroll delay={100}>
-             {/* MOBILE VIEW */}
-             <div className="md:hidden flex flex-col gap-6">
-               <div className="w-full rounded-[24px] overflow-hidden shadow-sm">
-                 <img src={wealthifiedCard} alt="Wealthified" className="w-full h-auto object-contain block" />
-               </div>
-               <div className="flex flex-col items-start">
-                  <p className="text-[12px] text-gray-500 tracking-wide mb-2">Live Project · 2025 - 2026</p>
-                  <h3 className="text-[28px] font-bold text-[#2C2A28] mb-3">Wealthified</h3>
-                  <p className="text-[16px] text-gray-500 leading-relaxed mb-6">Designing intuitive investment, portfolio tracking, and financial planning experiences</p>
-                  <Link to="/work/wealthified" className="bg-[#613C15] hover:bg-[#4B2307] text-white rounded-full flex items-center justify-center w-[54px] h-[36px] transition-colors"><span className="text-xl leading-none font-light">→</span></Link>
-               </div>
+          {/* Project 02 — Wealthified (Content left, Image right) */}
+          <article className="group grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 lg:gap-[88px] items-start">
+            <div className="order-2 md:order-1 md:col-span-5 flex flex-col items-start md:pt-[36px] lg:pt-[52px]">
+              <p className="text-[13px] md:text-[14px] font-normal text-[#585858] tracking-[0.01em] mb-3 md:mb-4">
+                Live Project - 2025 - 2026
+              </p>
+              <h3 className="text-[28px] sm:text-[30px] md:text-[32px] font-semibold text-[#2C2A28] leading-[1.2] tracking-[-0.01em] mb-4">
+                Wealthified
+              </h3>
+              <p className="text-[17px] sm:text-[19px] md:text-[21px] lg:text-[23px] font-normal text-[#555555] leading-[1.48] mb-7 md:mb-8 max-w-[400px]">
+                Simplifying wealth management through intuitive dashboards, investment insights, portfolio tracking,
+                and financial planning experiences.
+              </p>
+              <ProjectArrowButton to="/work/wealthified" label="Open Wealthified case study" />
             </div>
 
-            {/* DESKTOP VIEW */}
-            <div className="hidden md:flex flex-row w-full justify-between items-center">
-              
-              {/* Left Text (approx 32%) */}
-              <div className="w-[32%] flex flex-col items-start justify-center">
-                <p className="text-[13px] text-gray-500 tracking-wide mb-3">Live Project · 2025 - 2026</p>
-                <h3 className="text-[32px] font-bold text-[#2C2A28] mb-4">Wealthified</h3>
-                <p className="text-[18px] text-gray-500 leading-relaxed mb-8">
-                  Designing intuitive investment, portfolio tracking, and financial planning experiences
-                </p>
-                <Link to="/work/wealthified" className="group/btn bg-[#613C15] hover:bg-[#4B2307] text-[#FFF8DC] rounded-full w-[64px] h-[40px] transition-all duration-300 flex items-center justify-center shadow-sm md:hover:scale-105">
-                  <span className="text-xl leading-none font-light md:group-hover/btn:translate-x-1 transition-transform duration-[250ms]">→</span>
-                </Link>
-              </div>
-
-              {/* Right Image (approx 62%) */}
-              <div className="w-[62%] h-auto rounded-[32px] relative group cursor-pointer md:hover:-translate-y-1.5 md:hover:scale-[1.02] md:hover:shadow-2xl transition-all duration-250">
-                <Link to="/work/wealthified" className="block w-full h-auto flex items-center justify-center">
-                  <img src={wealthifiedCard} alt="Wealthified" className="w-full h-auto object-contain block rounded-[32px] shadow-sm" style={{ imageRendering: 'auto' }} />
-                </Link>
-              </div>
+            <div className="order-1 md:order-2 md:col-span-7">
+              <Link
+                to="/work/wealthified"
+                aria-label="View Wealthified case study"
+                className="block rounded-[22px] md:rounded-[28px] overflow-hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3B261C]"
+              >
+                <img
+                  src={wealthifiedThumb}
+                  alt="Wealthified wealth management dashboard screens"
+                  loading="lazy"
+                  className="w-full h-auto block transition-transform duration-[400ms] ease-in-out group-hover:scale-[1.04]"
+                />
+              </Link>
             </div>
-          </RevealOnScroll>
+          </article>
 
+          {/* Projects 03 & 04 — Two-Column Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-14 sm:gap-16 md:gap-[48px] lg:gap-[68px] items-start">
+            {/* Project 03 — Home Maintenance */}
+            <article className="group flex flex-col items-start">
+              <Link
+                to="/work/home-maintenance"
+                aria-label="View Home Maintenance case study"
+                className="block w-full rounded-[22px] md:rounded-[28px] overflow-hidden mb-7 md:mb-9 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3B261C]"
+              >
+                <img
+                  src={homeMaintenanceThumb}
+                  alt="Home Maintenance on-demand service mobile app screens"
+                  loading="lazy"
+                  className="w-full h-auto block transition-transform duration-[400ms] ease-in-out group-hover:scale-[1.04]"
+                />
+              </Link>
 
-          {/* Row 3: Two Column Grid (Home Maintenance & More Case Studies) */}
-          <div className="w-full grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-[60px] items-start">
-            
-            {/* Home Maintenance */}
-            <RevealOnScroll delay={200}>
-              {/* MOBILE VIEW */}
-              <div className="md:hidden flex flex-col gap-6">
-                <div className="w-full rounded-[24px] overflow-hidden shadow-sm">
-                  <img src={homeMaintenanceCard} alt="Home Maintenance" className="w-full h-auto object-contain block" />
-                </div>
-                <div className="flex flex-col items-start">
-                  <p className="text-[12px] text-gray-500 tracking-wide mb-2">2025</p>
-                  <h3 className="text-[24px] font-bold text-[#2C2A28] mb-1">Home Maintenance</h3>
-                  <p className="text-[16px] text-gray-500 mb-3">On-Demand Home Service Platform</p>
-                  <p className="text-[15px] text-gray-500 leading-relaxed mb-6">Connecting homeowners with trusted professionals for repairs, maintenance, and everyday home services.</p>
-                  <Link to="/work/home-maintenance" className="bg-[#613C15] hover:bg-[#4B2307] text-white rounded-full flex items-center justify-center w-[54px] h-[36px] transition-colors"><span className="text-xl leading-none font-light">→</span></Link>
-                </div>
-              </div>
+              <p className="text-[13px] md:text-[14px] font-normal text-[#585858] tracking-[0.01em] mb-3 md:mb-4">
+                2025
+              </p>
+              <h3 className="text-[26px] sm:text-[28px] md:text-[32px] font-semibold text-[#2C2A28] leading-[1.2] tracking-[-0.01em] mb-4">
+                Home Maintenance
+              </h3>
+              <p className="text-[17px] sm:text-[19px] md:text-[21px] lg:text-[23px] font-normal text-[#555555] leading-[1.48] mb-7 md:mb-8">
+                An on-demand home service platform connecting homeowners with trusted professionals for repairs,
+                maintenance, and everyday household needs.
+              </p>
+              <ProjectArrowButton to="/work/home-maintenance" label="Open Home Maintenance case study" />
+            </article>
 
-              {/* DESKTOP VIEW (Vertical Card) */}
-              <div className="hidden md:flex flex-col gap-8 w-full">
-                <div className="w-full h-auto rounded-[32px] relative group cursor-pointer md:hover:-translate-y-1.5 md:hover:scale-[1.02] md:hover:shadow-2xl transition-all duration-250">
-                  <Link to="/work/home-maintenance" className="block w-full h-auto flex items-center justify-center">
-                    <img src={homeMaintenanceCard} alt="Home Maintenance" className="w-full h-auto object-contain block rounded-[32px] shadow-sm" style={{ imageRendering: 'auto' }} />
-                  </Link>
-                </div>
-                <div className="flex flex-col items-start w-full">
-                  <p className="text-[13px] text-gray-500 tracking-wide mb-3">2025</p>
-                  <h3 className="text-[32px] font-bold text-[#2C2A28] mb-2">Home Maintenance</h3>
-                  <p className="text-[18px] text-gray-500 mb-4">On-Demand Home Service Platform</p>
-                  <p className="text-[18px] text-gray-500 leading-relaxed mb-8">
-                    Connecting homeowners with trusted professionals for repairs, maintenance, and everyday home services.
-                  </p>
-                  <Link to="/work/home-maintenance" className="group/btn bg-[#613C15] hover:bg-[#4B2307] text-[#FFF8DC] rounded-full w-[64px] h-[40px] transition-all duration-300 flex items-center justify-center shadow-sm md:hover:scale-105">
-                    <span className="text-xl leading-none font-light md:group-hover/btn:translate-x-1 transition-transform duration-[250ms]">→</span>
-                  </Link>
-                </div>
-              </div>
-            </RevealOnScroll>
+            {/* Project 04 — More Case Studies */}
+            <article className="group flex flex-col items-start">
+              <a
+                href={BEHANCE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="View More Case Studies on Behance"
+                className="block w-full rounded-[22px] md:rounded-[28px] overflow-hidden mb-7 md:mb-9 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3B261C]"
+              >
+                <img
+                  src={moreCaseStudiesThumb}
+                  alt="More UX and UI case studies showcase"
+                  loading="lazy"
+                  className="w-full h-auto block transition-transform duration-[400ms] ease-in-out group-hover:scale-[1.04]"
+                />
+              </a>
 
-            {/* More Case Studies */}
-            <RevealOnScroll delay={300}>
-              {/* MOBILE VIEW */}
-              <div className="md:hidden flex flex-col gap-6">
-                <div className="w-full rounded-[24px] overflow-hidden shadow-sm">
-                  <img src={behanceCard} alt="More Case Studies" className="w-full h-auto object-contain block" />
-                </div>
-                <div className="flex flex-col items-start">
-                  <p className="text-[12px] text-gray-500 tracking-wide mb-2">2025</p>
-                  <h3 className="text-[24px] font-bold text-[#2C2A28] mb-3">More Case Studies</h3>
-                  <p className="text-[15px] text-gray-500 leading-relaxed mb-6">Explore additional UX/UI projects, product design explorations, and experimental concepts across web and mobile experiences.</p>
-                  <a href="https://www.behance.net/abinayakannan2" target="_blank" rel="noopener noreferrer" className="font-medium text-[#2C2A28] underline underline-offset-4 decoration-gray-300">View on Behance</a>
-                </div>
-              </div>
-
-              {/* DESKTOP VIEW (Vertical Card) */}
-              <div className="hidden md:flex flex-col gap-8 w-full">
-                <div className="w-full h-auto rounded-[32px] relative group cursor-pointer md:hover:-translate-y-1.5 md:hover:scale-[1.02] md:hover:shadow-2xl transition-all duration-250">
-                  <a href="https://www.behance.net/abinayakannan2" target="_blank" rel="noopener noreferrer" className="block w-full h-auto flex items-center justify-center">
-                    <img src={behanceCard} alt="More Case Studies" className="w-full h-auto object-contain block rounded-[32px] shadow-sm" style={{ imageRendering: 'auto' }} />
-                  </a>
-                </div>
-                <div className="flex flex-col items-start w-full">
-                  <p className="text-[13px] text-gray-500 tracking-wide mb-3">2025</p>
-                  <h3 className="text-[32px] font-bold text-[#2C2A28] mb-4">More Case Studies</h3>
-                  <p className="text-[18px] text-gray-500 leading-relaxed mb-8">
-                    Explore additional UX/UI projects, product design explorations, and experimental concepts across web and mobile experiences.
-                  </p>
-                  <p className="text-[18px] text-gray-500">
-                    View on <a href="https://www.behance.net/abinayakannan2" target="_blank" rel="noopener noreferrer" className="font-semibold text-[#2C2A28] underline underline-offset-4 decoration-gray-400 hover:decoration-[#2C2A28]">Behance</a>
-                  </p>
-                </div>
-              </div>
-            </RevealOnScroll>
-
+              <p className="text-[13px] md:text-[14px] font-normal text-[#585858] tracking-[0.01em] mb-3 md:mb-4">
+                2025 - 2026
+              </p>
+              <h3 className="text-[26px] sm:text-[28px] md:text-[32px] font-semibold text-[#2C2A28] leading-[1.2] tracking-[-0.01em] mb-4">
+                More Case Studies
+              </h3>
+              <p className="text-[17px] sm:text-[19px] md:text-[21px] lg:text-[23px] font-normal text-[#555555] leading-[1.48] mb-7 md:mb-8">
+                A collection of UX/UI projects, product design explorations, and creative experiments across web and
+                mobile experiences.
+              </p>
+              <p className="text-[18px] sm:text-[20px] md:text-[22px] font-normal text-[#555555]">
+                View on{' '}
+                <a
+                  href={BEHANCE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-[#101111] underline underline-offset-4 decoration-[#101111] hover:opacity-75 transition-opacity duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3B261C] rounded-sm"
+                >
+                  Behance
+                </a>
+              </p>
+            </article>
           </div>
-
         </div>
       </div>
     </section>

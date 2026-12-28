@@ -7,19 +7,26 @@ export default function PageTransition({ children }) {
   const [transitionStage, setTransitionStage] = useState('fadeIn');
 
   useEffect(() => {
-    // Check if mobile AND no reduced motion
     const isMobile = window.innerWidth < 768;
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    if (!isMobile || prefersReducedMotion) {
-      setDisplayLocation(location);
-      return;
+    if (!isMobile || prefersReducedMotion || location.pathname === displayLocation.pathname) {
+      return undefined;
     }
 
-    if (location.pathname !== displayLocation.pathname) {
+    const frame = window.requestAnimationFrame(() => {
       setTransitionStage('fadeOut');
-    }
-  }, [location, displayLocation.pathname]);
+    });
+
+    return () => window.cancelAnimationFrame(frame);
+  }, [location.pathname, displayLocation.pathname]);
+
+  const isDesktopOrReducedMotion =
+    typeof window === 'undefined' ||
+    window.innerWidth >= 768 ||
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const activeLocation = isDesktopOrReducedMotion ? location : displayLocation;
 
   const handleAnimationEnd = () => {
     if (transitionStage === 'fadeOut') {
@@ -35,7 +42,7 @@ export default function PageTransition({ children }) {
         transitionStage === 'fadeIn' ? 'opacity-100' : 'opacity-0'
       }`}
     >
-      <Routes location={displayLocation}>
+      <Routes location={activeLocation}>
         {children}
       </Routes>
     </div>

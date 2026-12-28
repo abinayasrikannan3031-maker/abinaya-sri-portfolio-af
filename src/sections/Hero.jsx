@@ -1,73 +1,111 @@
-import { motion } from 'framer-motion';
+import heroBgGradient from '../assets/homepage/Home - BG gradient.png';
 import profileImage from '../assets/profile-street.jpg';
 
-export default function Hero() {
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.15,
-        delayChildren: 0.2 // Wait for header to fade in slightly
-      }
-    }
-  };
+const ArrowUpRight = ({ className = 'w-3.5 h-3.5' }) => (
+  <svg
+    viewBox="0 0 16 16"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    aria-hidden="true"
+    className={className}
+  >
+    <path
+      d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5"
+      stroke="currentColor"
+      strokeWidth="1.6"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+  </svg>
+);
 
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: { 
-      opacity: 1, 
-      y: 0,
-      transition: { duration: 0.6, ease: "easeOut" }
+export default function Hero() {
+  const handleExploreClick = () => {
+    const workEl = document.getElementById('work');
+    if (workEl) {
+      workEl.scrollIntoView({ behavior: 'smooth' });
     }
   };
 
   return (
     <section
-      className="w-full h-auto flex flex-col justify-start pt-[32px] pb-[48px] md:pt-[100px] md:pb-[268px]"
-      style={{ background: 'linear-gradient(180deg, #FFFFFF 40%, #F9E6A3 100%)' }}
+      id="top"
+      aria-label="Introduction"
+      className="hero-viewport-height relative w-full overflow-hidden bg-[#FFFFFF] bg-no-repeat bg-cover bg-center pt-[92px] pb-[36px] sm:pt-[104px] sm:pb-[40px] md:pt-[124px] md:pb-[84px] lg:pt-[198px] xl:pt-[clamp(182px,11.15vw,214px)] xl:pb-[clamp(88px,8.28vw,159px)] flex items-start"
+      style={{
+        backgroundImage: `url("${heroBgGradient}")`,
+      }}
     >
-      <motion.div 
-        variants={containerVariants}
-        initial="hidden"
-        animate="visible"
-        className="w-full max-w-[1200px] mx-auto px-6 md:px-[80px] flex flex-col items-center text-center md:items-start md:text-left"
-      >
-        <motion.p variants={itemVariants} className="text-[16px] md:text-[20px] text-[#7D7871] font-normal mb-4 md:mb-4">
-            Hey there!
-          </motion.p>
-
-          <h1 className="flex flex-col md:flex-row items-center md:items-center justify-center md:justify-start gap-y-4 md:gap-x-4 mb-6 md:mb-6">
-            <motion.span variants={itemVariants} className="whitespace-nowrap text-[32px] md:text-[52px] font-normal text-[#7D7871] leading-[1.2] md:leading-[1.1]">
-              Meet Abinaya Sri!
-            </motion.span>
-
-            {/* Profile Image - Stacked cleanly on mobile, inline on desktop */}
-            <motion.span variants={itemVariants} className="shrink-0 inline-flex items-center self-center">
-              <div className="w-[100px] md:w-[140px] h-[50px] md:h-[68px] rounded-[16px] md:rounded-[20px] shadow-sm overflow-hidden group cursor-pointer flex items-center justify-center bg-white">
+      <div className="portfolio-container flex flex-col items-start text-left">
+        {/* Hero Heading — Exact 2-line proportional layout at 1280px–1920px */}
+        <h1 className="w-full text-[25px] sm:text-[28px] md:text-[36px] lg:text-[40px] xl:text-[clamp(28px,calc(3.23vw-14px),48px)] font-normal text-[#555555] leading-[1.42] md:leading-[1.55] xl:leading-[1.8] tracking-[-0.01em]">
+          <span className="xl:whitespace-nowrap">
+            <span>Meet Abinaya Sri!</span>
+            <span className="inline-block align-middle mx-2 sm:mx-2.5 md:mx-3.5 xl:mx-[clamp(12px,1.04vw,20px)] -translate-y-[2px] xl:-translate-y-[4px]">
+              <span className="block w-[74px] h-[35px] sm:w-[88px] sm:h-[42px] md:w-[116px] md:h-[55px] lg:w-[132px] lg:h-[62px] xl:w-[clamp(112px,8.85vw,170px)] xl:h-[clamp(53px,4.17vw,80px)] rounded-[10px] sm:rounded-[12px] md:rounded-[16px] xl:rounded-[clamp(14px,1.04vw,20px)] border border-[#2C2A28] overflow-hidden bg-white">
                 <img
                   src={profileImage}
-                  alt="Abinaya Sri"
-                  className="w-full h-full object-cover object-center block transition-transform duration-[500ms] ease-out md:group-hover:scale-[1.05]"
+                  alt="Abinaya Sri standing on a street"
+                  className="w-full h-full object-cover object-center block"
                 />
-              </div>
-            </motion.span>
+              </span>
+            </span>
+            <strong className="font-bold text-[#101111]">Product Designer</strong>{' '}
+            <span>crafting meaningful digital</span>
+          </span>
+          <br className="hidden xl:inline" />{' '}
+          <span className="xl:whitespace-nowrap">
+            experiences and exploring AI, vibe coding, and creative experimentation.
+          </span>
+        </h1>
 
-            <motion.span variants={itemVariants} className="whitespace-nowrap text-[32px] md:text-[52px] font-normal text-[#2C2A28] leading-[1.2] md:leading-[1.1]">
-              Product Designer
-            </motion.span>
-          </h1>
+        {/* Supporting Description */}
+        <p className="mt-4 sm:mt-5 md:mt-7 xl:mt-[clamp(22px,1.875vw,36px)] text-[15px] sm:text-[16px] md:text-[19px] xl:text-[clamp(17px,1.15vw,22px)] font-normal text-[#555555] leading-[1.58] md:leading-[1.55] max-w-[1160px]">
+          A <strong className="font-semibold text-[#444444]">Visual Thinker</strong> by nature, an{' '}
+          <strong className="font-semibold text-[#444444]">Experience Crafter</strong> by passion, and a
+          problem-solver at heart — bringing meaningful
+          <br className="hidden xl:inline" />{' '}
+          ideas to life through thoughtful design.
+        </p>
 
-          <motion.div variants={itemVariants} className="flex flex-col items-center md:items-start gap-4 md:gap-6">
-            <h2 className="text-[24px] md:text-[52px] font-normal text-[#7D7871] leading-[1.3] md:leading-[1.2] tracking-normal max-w-[320px] md:max-w-none">
-              exploring vibe coding, AI tools, and creative experimentation.
-            </h2>
+        {/* Previous Experience */}
+        <div className="mt-4 sm:mt-5 md:mt-6 xl:mt-[clamp(22px,2.14vw,41px)] flex flex-col gap-0.5 md:gap-1 text-[15px] md:text-[17px] xl:text-[clamp(15px,0.94vw,18px)] leading-[1.5] md:leading-[1.45]">
+          <p className="font-normal text-[#7E7972]">Previously,</p>
+          <p className="font-semibold text-[#101111]">Product Designer @ Dexio LabX</p>
+        </div>
 
-            <p className="text-[16px] md:text-[20px] text-[#7D7871] font-normal leading-relaxed max-w-[900px]">
-              Specializes in crafting intuitive digital experiences as your Visual Thinker and Experience Crafter.
-            </p>
-          </motion.div>
-      </motion.div>
+        {/* CTA Buttons */}
+        <div className="mt-5 sm:mt-6 md:mt-7 xl:mt-[clamp(28px,2.34vw,45px)] flex flex-wrap items-center gap-3 sm:gap-4 xl:gap-[20px]">
+          <button
+            type="button"
+            onClick={handleExploreClick}
+            className="group/cta inline-flex items-center justify-center gap-2 bg-[#3B261C] hover:bg-[#4D3326] text-white text-[14px] sm:text-[15px] xl:text-[16px] font-normal h-[44px] sm:h-[46px] xl:h-[50px] px-5 sm:px-[26px] rounded-full transition-colors duration-200 cursor-pointer whitespace-nowrap focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3B261C]"
+          >
+            <span>Explore my work</span>
+            <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover/cta:translate-x-0.5 group-hover/cta:-translate-y-0.5" />
+          </button>
+
+          <a
+            href="/resume/ABINAYA%20SRI%20KB_%20Resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center border border-[#3B261C] bg-transparent hover:bg-[#3B261C]/5 text-[#2C2A28] text-[14px] sm:text-[15px] xl:text-[16px] font-normal h-[44px] sm:h-[46px] xl:h-[50px] px-6 sm:px-[28px] rounded-full transition-colors duration-200 whitespace-nowrap focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3B261C]"
+          >
+            View Resume
+          </a>
+        </div>
+
+        {/* Availability Indicator */}
+        <div className="mt-4 sm:mt-5 xl:mt-[clamp(18px,1.46vw,28px)] inline-flex items-center gap-2.5 md:gap-3">
+          <span className="relative flex items-center justify-center w-[12px] h-[12px] shrink-0" aria-hidden="true">
+            <span className="availability-pulse-ring absolute inset-0 rounded-full bg-[#4CAF4F]" />
+            <span className="relative w-[12px] h-[12px] rounded-full bg-[#4CAF4F]" />
+          </span>
+          <span className="text-[14px] sm:text-[15px] xl:text-[16px] font-medium text-[#2C2A28] tracking-[-0.005em]">
+            Open to new opportunities
+          </span>
+        </div>
+      </div>
     </section>
   );
 }

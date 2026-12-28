@@ -1,246 +1,470 @@
-import autistemProject from '../assets/autism/autistem-project.jpg';
+import { motion, useReducedMotion } from 'framer-motion';
+import CaseStudyMetaGrid from '../components/CaseStudyMetaGrid';
 
-import img1 from '../assets/autism/mobile/1_hero.png';
-import img2 from '../assets/autism/mobile/2_problem.png';
-import img3 from '../assets/autism/mobile/3_research.png';
-import img4 from '../assets/autism/mobile/4_design_system.png';
-import img5 from '../assets/autism/mobile/5_user_flow.png';
-import img6 from '../assets/autism/mobile/6_final_screens.png';
-import img7 from '../assets/autism/mobile/7_product_impact.png';
-import img8 from '../assets/autism/mobile/8_conclusion.png';
-import { motion } from 'framer-motion';
-import projectDesktop2 from '../assets/project-desktop-2.png';
+import ui1 from '../assets/autistem_case_study/UI-1.png';
+import ui2 from '../assets/autistem_case_study/UI-2.png';
+import ui3 from '../assets/autistem_case_study/UI-3.png';
+import ui4 from '../assets/autistem_case_study/UI-4-FOLWCHAT.png';
+import ui5 from '../assets/autistem_case_study/UI-5.png';
+import ui6 from '../assets/autistem_case_study/UI-6.png';
+import ui7 from '../assets/autistem_case_study/UI-7.png';
+import ui8 from '../assets/autistem_case_study/UI-8.png';
 
-const FadeIn = ({ children, delay = 0, className = "" }) => (
-  <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay, ease: "easeOut" }} className={className}>
-    {children}
-  </motion.div>
+const TAGS = [
+  'Autism Care',
+  'AI-Powered Platform',
+  'Records Management',
+  'Daily Planning',
+  'Care Coordination',
+  'Mobile App',
+];
+
+const METADATA = [
+  {
+    label: 'MY ROLE',
+    lines: ['Product Designer', 'Design, Visual Design, User', 'Flows, Rapid Prototyping'],
+  },
+  {
+    label: 'DELIVERABLES',
+    lines: ['User Flows', 'Design System', 'Interactive Prototypes', 'Developer Handoff'],
+  },
+  {
+    label: 'TEAM',
+    lines: ['Senior Product Designer', 'Designers', 'Product Managers', 'Developers'],
+  },
+  {
+    label: 'YEAR',
+    lines: ['2026'],
+  },
+];
+
+const CHALLENGES = [
+  {
+    title: 'Fragmented Information',
+    description: 'Important records and updates are scattered across multiple sources.',
+  },
+  {
+    title: 'Complex Daily Routines',
+    description: 'Managing activities, therapy sessions, and appointments requires continuous planning.',
+  },
+  {
+    title: 'Communication Gaps',
+    description: 'Coordinating information between parents, therapists, schools, and caregivers can be challenging.',
+  },
+  {
+    title: 'Cognitive & Emotional Load',
+    description: 'Multiple caregiving responsibilities can make everyday planning feel overwhelming.',
+  },
+];
+
+const Reveal = ({ children, className = '', delay = 0 }) => {
+  const prefersReducedMotion = useReducedMotion();
+
+  if (prefersReducedMotion) {
+    return <div className={className}>{children}</div>;
+  }
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.12 }}
+      transition={{ duration: 0.5, ease: 'easeOut', delay }}
+      className={className}
+    >
+      {children}
+    </motion.div>
+  );
+};
+
+const TwoColumnRow = ({ heading, uppercaseHeading = false, children, className = '' }) => (
+  <Reveal
+    className={`w-full grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-10 lg:gap-[64px] items-start ${className}`}
+  >
+    <div className="md:col-span-5">
+      <h2
+        className={`font-medium text-[#1E1D1B] leading-[1.24] tracking-[-0.015em] ${
+          uppercaseHeading
+            ? 'text-[22px] sm:text-[26px] md:text-[28px] lg:text-[32px] uppercase tracking-[0.01em]'
+            : 'text-[26px] sm:text-[30px] md:text-[32px] lg:text-[36px]'
+        }`}
+      >
+        {heading}
+      </h2>
+    </div>
+    <div className="md:col-span-7 flex flex-col gap-5 text-[15px] sm:text-[16px] md:text-[17px] font-normal text-[#3F3E3B] leading-[1.72]">
+      {children}
+    </div>
+  </Reveal>
 );
 
-const ScrollReveal = ({ children, className = "" }) => (
-  <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-10%" }} transition={{ duration: 0.6, ease: "easeOut" }} className={className}>
-    {children}
-  </motion.div>
+const ShowcaseImage = ({ src, alt, priority = false }) => (
+  <Reveal className="w-full">
+    <figure className="w-full">
+      <img
+        src={src}
+        alt={alt}
+        width="2936"
+        height="1300"
+        loading={priority ? 'eager' : 'lazy'}
+        decoding="async"
+        fetchPriority={priority ? 'high' : 'auto'}
+        className="w-full h-auto block select-none"
+      />
+    </figure>
+  </Reveal>
+);
+
+const TagPill = ({ label }) => (
+  <span className="inline-flex items-center justify-center shrink-0 h-[40px] md:h-[44px] px-5 md:px-7 bg-[#66432D] text-[#FFFFFF] text-[14px] md:text-[15px] font-normal tracking-[0.005em] rounded-[8px] shadow-[0_3px_10px_rgba(59,38,28,0.18)] whitespace-nowrap">
+    {label}
+  </span>
 );
 
 const AutistemCaseStudy = () => {
   return (
-    <div className="font-sans text-gray-900 bg-[#F8F7F4] md:bg-[#F8F7F4]">
-      <main className="w-full bg-[#F8F7F4] md:bg-[#F8F7F4] flex flex-col pb-16 md:pb-[64px]">
-  
-  {/* MOBILE VIEW - PRESERVED EXACTLY */}
-  <div className="w-full max-w-[1920px] mx-auto px-[24px] box-border md:hidden flex flex-col">
-    <div className="w-full max-w-[1468px] mx-auto flex flex-col">
-      <div className="flex flex-col md:hidden w-full">
+    <div className="font-sans text-[#1E1D1B] bg-[#F7FAFA] w-full overflow-x-hidden">
+      <main className="w-full bg-[#F7FAFA] pt-10 sm:pt-12 md:pt-16 lg:pt-[72px] pb-14 sm:pb-16 md:pb-20 lg:pb-[96px]">
+        {/* Hero Header */}
+        <section className="portfolio-container">
+          <h1 className="text-[40px] sm:text-[52px] md:text-[64px] lg:text-[78px] font-normal text-[#1E1D1B] leading-[1.08] tracking-[-0.02em]">
+            Autistem LLM
+          </h1>
+          <p className="mt-4 sm:mt-5 md:mt-6 text-[15px] sm:text-[17px] md:text-[18px] font-normal text-[#5A5752] leading-[1.5]">
+            Designing a Supportive Care Experience for Families with Autistic Children
+          </p>
+        </section>
 
-          {/* Header Section */}
-          <FadeIn className="flex flex-col w-full mt-[40px]">
-            <h1 className="text-[32px] font-semibold text-[#2C2A28] leading-tight mb-[16px] break-words whitespace-normal">
-              Autistem LLM
-            </h1>
-            <p className="text-[15px] font-normal text-[#7D7871] mb-[32px] break-words whitespace-normal">
-              Designing a Supportive Care Experience for Families with Autistic Children
-            </p>
-            <motion.img initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.8, delay: 0.2 }} src={img1} alt="Hero Section" className="w-full h-auto block rounded-xl shadow-sm" loading="lazy" />
-          </FadeIn>
-
-          {/* Metadata Section */}
-          <FadeIn delay={0.3} className="flex flex-col w-full mt-[32px]">
-            <div className="flex flex-wrap gap-x-[12px] gap-y-[16px] mb-[32px]">
-              <span className="inline-flex items-center justify-center h-[36px] px-[16px] bg-[#4B2307] text-[#FFF8DC] text-[13px] font-medium rounded-full shadow-sm">Autism Care</span>
-              <span className="inline-flex items-center justify-center h-[36px] px-[16px] bg-[#4B2307] text-[#FFF8DC] text-[13px] font-medium rounded-full shadow-sm">Records Management</span>
-              <span className="inline-flex items-center justify-center h-[36px] px-[16px] bg-[#4B2307] text-[#FFF8DC] text-[13px] font-medium rounded-full shadow-sm">Scheduling System</span>
-              <span className="inline-flex items-center justify-center h-[36px] px-[16px] bg-[#4B2307] text-[#FFF8DC] text-[13px] font-medium rounded-full shadow-sm">Family Network Mapping</span>
-              <span className="inline-flex items-center justify-center h-[36px] px-[16px] bg-[#4B2307] text-[#FFF8DC] text-[13px] font-medium rounded-full shadow-sm">Mobile App</span>
-              <span className="inline-flex items-center justify-center h-[36px] px-[16px] bg-[#4B2307] text-[#FFF8DC] text-[13px] font-medium rounded-full shadow-sm">Care Coordination</span>
-            </div>
-
-            <div className="grid grid-cols-2 gap-y-8 gap-x-6">
-              <div>
-                <h3 className="text-[13px] font-bold text-[#2C2A28] uppercase tracking-wide mb-2">MY ROLE</h3>
-                <p className="text-[14px] text-[#7D7871] leading-relaxed">Product Designer<br />Design, Visual Design, User Flows, Rapid Prototyping</p>
+        {/* Seamless Infinite Horizontal Category Pill Marquee with soft edge fade */}
+        <section
+          aria-label="Project tags"
+          className="portfolio-container mt-10 sm:mt-12 md:mt-14"
+        >
+          <div
+            className="tag-marquee relative overflow-hidden py-3"
+            style={{
+              WebkitMaskImage:
+                'linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%)',
+              maskImage:
+                'linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%)',
+            }}
+          >
+            <div className="tag-marquee-track">
+              <div className="flex items-center shrink-0 gap-4 md:gap-6 lg:gap-7 pr-4 md:pr-6 lg:pr-7">
+                {TAGS.map((tag) => (
+                  <TagPill key={tag} label={tag} />
+                ))}
               </div>
-              <div>
-                <h3 className="text-[13px] font-bold text-[#2C2A28] uppercase tracking-wide mb-2">DELIVERABLES</h3>
-                <p className="text-[14px] text-[#7D7871] leading-relaxed">User Flows<br />Design System<br />Interactive Prototypes<br />Developer Handoff</p>
-              </div>
-              <div>
-                <h3 className="text-[13px] font-bold text-[#2C2A28] uppercase tracking-wide mb-2">TEAM</h3>
-                <p className="text-[14px] text-[#7D7871] leading-relaxed">Senior Product Designer<br />Designers<br />Product Managers<br />Developers</p>
-              </div>
-              <div>
-                <h3 className="text-[13px] font-bold text-[#2C2A28] uppercase tracking-wide mb-2">YEAR</h3>
-                <p className="text-[14px] text-[#7D7871] leading-relaxed">2026 – Present</p>
+              <div
+                aria-hidden="true"
+                className="flex items-center shrink-0 gap-4 md:gap-6 lg:gap-7 pr-4 md:pr-6 lg:pr-7"
+              >
+                {TAGS.map((tag) => (
+                  <TagPill key={`${tag}-dup`} label={tag} />
+                ))}
               </div>
             </div>
-          </FadeIn>
-
-          {/* Sections Wrapper */}
-          <div className="flex flex-col w-full gap-[64px] mt-[48px]">
-
-            <ScrollReveal className="flex flex-col w-full">
-              <h2 className="text-[24px] font-semibold text-[#2C2A28] leading-tight mb-[16px] break-words whitespace-normal">
-                What Was The Problem?
-              </h2>
-              <div className="flex flex-col gap-4 mb-[24px]">
-                <p className="text-[15px] font-normal text-[#7D7871] leading-[1.6] break-words whitespace-normal">
-                  Parents of children with Autism Spectrum Disorder often manage medical records, therapy schedules, behavioral observations, and daily routines through fragmented systems such as WhatsApp chats, manual notes, reminders, and paper documents.
-                </p>
-                <p className="text-[15px] font-normal text-[#7D7871] leading-[1.6] break-words whitespace-normal">
-                  This created emotional stress, poor organization, and difficulty coordinating care between parents, therapists, schools, and caregivers.
-                </p>
-                <p className="text-[15px] font-normal text-[#7D7871] leading-[1.6] break-words whitespace-normal">
-                  The goal was to design a centralized mobile experience that simplifies caregiving workflows, improves accessibility, and supports structured daily care management for families with autistic children.
-                </p>
-              </div>
-              <img src={img2} alt="What Was The Problem?" className="w-full h-auto block rounded-xl shadow-sm" loading="lazy" />
-            </ScrollReveal>
-
-            <ScrollReveal className="flex flex-col w-full">
-              <h2 className="text-[24px] font-semibold text-[#2C2A28] leading-tight mb-[16px] break-words whitespace-normal">
-                Understanding The Challenges Of Daily Caregiving
-              </h2>
-              <div className="flex flex-col gap-4 mb-[24px]">
-                <p className="text-[15px] font-normal text-[#7D7871] leading-[1.6] break-words whitespace-normal">
-                  Parents of children with Autism Spectrum Disorder often manage medical records, therapy schedules, behavioral observations, and daily routines through fragmented systems such as WhatsApp chats, manual notes, reminders, and paper documents.
-                </p>
-                <p className="text-[15px] font-normal text-[#7D7871] leading-[1.6] break-words whitespace-normal">
-                  This created emotional stress, poor organization, and difficulty coordinating care between parents, therapists, schools, and caregivers.
-                </p>
-                <p className="text-[15px] font-normal text-[#7D7871] leading-[1.6] break-words whitespace-normal">
-                  The goal was to design a centralized mobile experience that simplifies caregiving workflows, improves accessibility, and supports structured daily care management for families with autistic children.
-                </p>
-              </div>
-              <img src={img3} alt="Understanding The Challenges Of Daily Caregiving" className="w-full h-auto block rounded-xl shadow-sm" loading="lazy" />
-            </ScrollReveal>
-
-            <ScrollReveal className="flex flex-col w-full">
-              <h2 className="text-[24px] font-semibold text-[#2C2A28] leading-tight mb-[16px] break-words whitespace-normal">
-                Understanding Parent & Caregiver Needs
-              </h2>
-              <div className="flex flex-col gap-4 mb-[24px]">
-                <p className="text-[15px] font-normal text-[#7D7871] leading-[1.6] break-words whitespace-normal">
-                  The design process focused on understanding how families manage autism care in their daily lives, including routines, medications, emotional patterns, appointments, and caregiver coordination.
-                </p>
-                <p className="text-[15px] font-normal text-[#7D7871] leading-[1.6] break-words whitespace-normal">
-                  Special attention was given to reducing cognitive overload and simplifying interactions so caregivers could quickly access important information during stressful situations.
-                </p>
-                <p className="text-[15px] font-normal text-[#7D7871] leading-[1.6] break-words whitespace-normal">
-                  The experience was designed around structured routines, behavioral tracking, scheduling systems, emergency support, and centralized record management to create a calmer and more organized caregiving ecosystem. The platform was designed to support structured daily management while creating a more supportive and accessible experience for families.
-                </p>
-              </div>
-              <img src={img4} alt="Understanding Parent & Caregiver Needs" className="w-full h-auto block rounded-xl shadow-sm" loading="lazy" />
-            </ScrollReveal>
-
-            <ScrollReveal className="flex flex-col w-full">
-              <h2 className="text-[24px] font-semibold text-[#2C2A28] leading-tight mb-[16px] break-words whitespace-normal">
-                Building A Consistent Caregiving Design System
-              </h2>
-              <div className="flex flex-col gap-4 mb-[24px]">
-                <p className="text-[15px] font-normal text-[#7D7871] leading-[1.6] break-words whitespace-normal">
-                  The design process focused on understanding how families manage autism care in their daily lives, including routines, medications, emotional patterns, appointments, and a structured design system was created to maintain consistency across onboarding, scheduling, behavioral logs, medical records, reminders, and caregiver collaboration features. caregiver coordination.
-                </p>
-                <p className="text-[15px] font-normal text-[#7D7871] leading-[1.6] break-words whitespace-normal">
-                  The interface was designed with accessible typography, clear visual hierarchy, reusable components, and calming visual patterns to support usability for parents and caregivers during emotionally demanding workflows.
-                </p>
-              </div>
-              <img src={img5} alt="Building A Consistent Caregiving Design System" className="w-full h-auto block rounded-xl shadow-sm" loading="lazy" />
-            </ScrollReveal>
-
-            <ScrollReveal className="flex flex-col w-full">
-              <h2 className="text-[24px] font-semibold text-[#2C2A28] leading-tight mb-[16px] break-words whitespace-normal">
-                Designing With Empathy & Accessibility
-              </h2>
-              <div className="flex flex-col gap-4 mb-[24px]">
-                <p className="text-[15px] font-normal text-[#7D7871] leading-[1.6] break-words whitespace-normal">
-                  Parents and caregivers of children with Autism Spectrum Disorder often face emotional, behavioral, and daily caregiving challenges while managing routines, therapy schedules, medical records, medications, school communication, and behavioral observations.
-                </p>
-                <p className="text-[15px] font-normal text-[#7D7871] leading-[1.6] break-words whitespace-normal">
-                  The experience was designed with a strong focus on supporting caregivers through structured workflows, simplified navigation, accessible interactions, and centralized child-related information.
-                </p>
-                <p className="text-[15px] font-normal text-[#7D7871] leading-[1.6] break-words whitespace-normal">
-                  Every feature — including scheduling, behavioral logs, medical records, reminders, emergency support, caregiver collaboration, and activity tracking — was thoughtfully designed to help families better manage day-to-day autism care while reducing cognitive overload and improving continuity of care.
-                </p>
-              </div>
-              <img src={img6} alt="Designing With Empathy & Accessibility" className="w-full h-auto block rounded-xl shadow-sm" loading="lazy" />
-            </ScrollReveal>
-
-            <ScrollReveal className="flex flex-col w-full">
-              <h2 className="text-[24px] font-semibold text-[#2C2A28] leading-tight mb-[16px] break-words whitespace-normal">
-                Supporting Structured Daily Care
-              </h2>
-              <div className="flex flex-col gap-4 mb-[24px]">
-                <p className="text-[15px] font-normal text-[#7D7871] leading-[1.6] break-words whitespace-normal">
-                  To simplify these emotionally demanding workflows, the platform introduced centralized scheduling, activity tracking, behavioral logs, reminders, medical record management, and caregiver collaboration tools within one connected experience.
-                </p>
-                <p className="text-[15px] font-normal text-[#7D7871] leading-[1.6] break-words whitespace-normal">
-                  Each feature was refined through implementation discussions, usability thinking, and interaction improvements to ensure the experience remained accessible, intuitive, and supportive for caregivers managing daily autism care.
-                </p>
-                <p className="text-[15px] font-normal text-[#7D7871] leading-[1.6] break-words whitespace-normal">
-                  Every feature — including scheduling, behavioral logs, medical records, reminders, emergency support, caregiver collaboration, and activity tracking — was thoughtfully designed to help families better manage day-to-day autism care while reducing cognitive overload and improving continuity of care.
-                </p>
-                <p className="text-[15px] font-normal text-[#7D7871] leading-[1.6] break-words whitespace-normal">
-                  Special attention was given to simplifying navigation, organizing child-related information, and reducing friction across scheduling, records management, behavioral tracking, and caregiver collaboration workflows.
-                </p>
-              </div>
-              <img src={img7} alt="Supporting Structured Daily Care" className="w-full h-auto block rounded-xl shadow-sm" loading="lazy" />
-            </ScrollReveal>
-
-            <ScrollReveal className="flex flex-col w-full">
-              <h2 className="text-[24px] font-semibold text-[#2C2A28] leading-tight mb-[16px] break-words whitespace-normal">
-                Product Impact
-              </h2>
-              <div className="flex flex-col gap-4 mb-[24px]">
-                <p className="text-[15px] font-normal text-[#7D7871] leading-[1.6] break-words whitespace-normal">
-                  Autistem was designed to create a more organized and supportive caregiving experience for families of children with Autism Spectrum Disorder.
-                </p>
-                <p className="text-[15px] font-normal text-[#7D7871] leading-[1.6] break-words whitespace-normal">
-                  By centralizing medical records, schedules, reminders, behavioral logs, emergency support, and caregiver coordination into one connected platform, the product helped simplify emotionally demanding caregiving workflows.
-                </p>
-                <p className="text-[15px] font-normal text-[#7D7871] leading-[1.6] break-words whitespace-normal">
-                  The platform focused on improving accessibility, continuity of care, and structured daily management for parents, therapists, schools, and support teams.
-                </p>
-              </div>
-              <img src={img8} alt="Product Impact" className="w-full h-auto block rounded-xl shadow-sm" loading="lazy" />
-            </ScrollReveal>
-
-            <ScrollReveal className="flex flex-col w-full">
-              <h2 className="text-[24px] font-semibold text-[#2C2A28] leading-tight mb-[16px] break-words whitespace-normal">
-                Conclusion
-              </h2>
-              <div className="flex flex-col gap-4">
-                <p className="text-[15px] font-normal text-[#7D7871] leading-[1.6] break-words whitespace-normal">
-                  Designing Autistem provided valuable experience in understanding the emotional and operational challenges families face while caring for children with Autism Spectrum Disorder.
-                </p>
-                <p className="text-[15px] font-normal text-[#7D7871] leading-[1.6] break-words whitespace-normal">
-                  The project focused on creating a structured, accessible, and supportive caregiving experience through simplified workflows, centralized child management systems, behavioral tracking, scheduling, and caregiver collaboration tools.
-                </p>
-                <p className="text-[15px] font-normal text-[#7D7871] leading-[1.6] break-words whitespace-normal">
-                  Working on this project strengthened my understanding of healthcare UX, accessibility, caregiver-centered design, and collaborative product development.
-                </p>
-              </div>
-            </ScrollReveal>
-
           </div>
-        
-      </div>
-    </div>
-  </div>
+        </section>
 
-  {/* DESKTOP VIEW - EXACTLY AS REQUESTED */}
-  <div className="hidden md:flex flex-col w-full max-w-[1320px] mx-auto px-[60px] -mt-[16px] mb-0">
-    <motion.img 
-      initial={{ opacity: 0, y: 30 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.8, ease: "easeOut" }}
-      src={projectDesktop2} 
-      alt="Case Study Design" 
-      className="w-full h-auto block object-contain" 
-      style={{ imageRendering: 'auto' }} 
-    />
-  </div>
+        {/* Metadata Grid — Shared across all case studies, aligned flush with title */}
+        <CaseStudyMetaGrid items={METADATA} />
 
-</main>
+        {/* Narrative & UI Showcase Sequence */}
+        <div className="portfolio-container mt-16 sm:mt-20 md:mt-24 lg:mt-[104px] flex flex-col gap-16 sm:gap-20 md:gap-24 lg:gap-[104px]">
+          {/* Section 1 — Problem */}
+          <TwoColumnRow heading="WHAT WAS THE PROBLEM?" uppercaseHeading>
+            <p>
+              Parents and caregivers of children with autism often manage daily routines, therapy schedules,
+              records, and behavioral observations across multiple disconnected platforms.
+            </p>
+            <p>
+              This fragmented experience can increase{' '}
+              <strong className="font-semibold text-[#1E1D1B]">
+                emotional stress, cognitive load, and difficulties in care coordination.
+              </strong>
+            </p>
+            <p>
+              The challenge was to design a centralized digital experience that simplifies caregiving
+              responsibilities and makes essential information easily accessible.
+            </p>
+          </TwoColumnRow>
+
+          {/* Section 2 — Challenges */}
+          <TwoColumnRow heading="Understanding the Challenges of Daily Caregiving">
+            <div className="flex flex-col gap-6 md:gap-7">
+              {CHALLENGES.map((item) => (
+                <div key={item.title} className="flex flex-col gap-1.5">
+                  <h3 className="text-[15px] sm:text-[16px] md:text-[17px] font-semibold text-[#1E1D1B]">
+                    {item.title}
+                  </h3>
+                  <p className="text-[15px] sm:text-[16px] md:text-[17px] font-normal text-[#3F3E3B] leading-[1.65]">
+                    {item.description}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </TwoColumnRow>
+
+          {/* UI-1 */}
+          <ShowcaseImage
+            src={ui1}
+            alt="Autistem LLM onboarding screens showing child profile creation, welcome screen, and user profile confirmation"
+            priority
+          />
+
+          {/* Section 3 — Parent & Caregiver Needs */}
+          <TwoColumnRow heading="Understanding Parent & Caregiver Needs">
+            <p>
+              The design process focused on understanding the{' '}
+              <strong className="font-semibold text-[#1E1D1B]">
+                practical and emotional needs of parents and caregivers
+              </strong>{' '}
+              managing everyday autism care.
+            </p>
+            <p>
+              Caregivers need quick access to essential information, structured daily routines, organized
+              records, and seamless coordination with their support networks.
+            </p>
+            <p>
+              These needs guided the design towards{' '}
+              <strong className="font-semibold text-[#1E1D1B]">
+                simpler navigation, reduced cognitive load, and accessible interactions,
+              </strong>{' '}
+              creating a more supportive caregiving experience.
+            </p>
+          </TwoColumnRow>
+
+          {/* Section 4 — Design System */}
+          <TwoColumnRow heading="Building a Consistent Caregiving Design System">
+            <p>
+              A consistent design system was developed to create a{' '}
+              <strong className="font-semibold text-[#1E1D1B]">
+                cohesive, accessible, and scalable experience
+              </strong>{' '}
+              across the caregiving platform.
+            </p>
+            <p>
+              Clear typography, calming colors, structured layouts, and reusable components were used to
+              simplify interactions and maintain visual consistency.
+            </p>
+            <p>
+              The design system also supported{' '}
+              <strong className="font-semibold text-[#1E1D1B]">
+                efficient design iterations and seamless developer handoff,
+              </strong>{' '}
+              establishing a unified visual foundation across product features.
+            </p>
+          </TwoColumnRow>
+
+          {/* Section 5 — Simplifying Workflows */}
+          <TwoColumnRow heading="Simplifying Complex Caregiving Workflows">
+            <p>
+              Complex caregiving responsibilities were translated into{' '}
+              <strong className="font-semibold text-[#1E1D1B]">
+                simple, structured, and intuitive user journeys.
+              </strong>
+            </p>
+            <p>
+              By centralizing daily routines, records, scheduling, and caregiver coordination, the
+              experience was designed to reduce unnecessary steps and simplify access to essential
+              information.
+            </p>
+            <p>
+              Each workflow prioritizes{' '}
+              <strong className="font-semibold text-[#1E1D1B]">
+                clarity, consistency, and ease of use,
+              </strong>{' '}
+              helping caregivers navigate their everyday responsibilities with greater confidence.
+            </p>
+          </TwoColumnRow>
+
+          {/* UI-2 */}
+          <ShowcaseImage
+            src={ui2}
+            alt="Autistem LLM health alerts and sensitivities, add contacts, and daily care plan home dashboard screens"
+          />
+
+          {/* Section 6 — Empathy & Accessibility */}
+          <TwoColumnRow heading="Designing with Empathy & Accessibility">
+            <p>
+              Caregiving involves emotional and practical responsibilities that require a thoughtful
+              approach to design.
+            </p>
+            <p>
+              The experience prioritizes{' '}
+              <strong className="font-semibold text-[#1E1D1B]">
+                clear visual hierarchy, readable typography, intuitive navigation, and accessible
+                interactions
+              </strong>{' '}
+              to reduce cognitive load.
+            </p>
+            <p>
+              Every design decision was guided by the goal of creating a calmer, more supportive digital
+              experience for parents and caregivers.
+            </p>
+          </TwoColumnRow>
+
+          {/* UI-3 */}
+          <ShowcaseImage
+            src={ui3}
+            alt="Autistem LLM activity logging modal, Care Circle members list view, and interactive Genogram map view"
+          />
+
+          {/* Section 7 — Visualizing Care & Support Network */}
+          <TwoColumnRow heading="Visualizing the Child’s Care & Support Network">
+            <p>
+              The <strong className="font-semibold text-[#1E1D1B]">Care Circle</strong> feature brings
+              family members, therapists, and caregivers into one organized support network.
+            </p>
+            <p>
+              The <strong className="font-semibold text-[#1E1D1B]">Genogram</strong> visually represents
+              family relationships, while the{' '}
+              <strong className="font-semibold text-[#1E1D1B]">Teamogram</strong> maps the broader
+              caregiving and professional support network surrounding the child.
+            </p>
+            <p>
+              These visual representations are designed to simplify relationship mapping, improve care
+              coordination, and help caregivers understand their child’s support ecosystem.
+            </p>
+          </TwoColumnRow>
+
+          {/* UI-4 */}
+          <ShowcaseImage
+            src={ui4}
+            alt="Care Circle ecosystem diagram mapping family members, care professionals, and child information inputs to Genogram, Teamogram, and Care Circle outputs"
+          />
+
+          {/* UI-5 */}
+          <ShowcaseImage
+            src={ui5}
+            alt="Autistem LLM weekly planner, medical and therapy records list, and add member screens"
+          />
+
+          {/* Section 8 — Organizing Everyday Care */}
+          <TwoColumnRow heading="Organizing Everyday Care in One Place">
+            <p>
+              The experience brings{' '}
+              <strong className="font-semibold text-[#1E1D1B]">
+                daily planning, record management, and caregiver collaboration
+              </strong>{' '}
+              into one connected platform.
+            </p>
+            <p>
+              Structured layouts and clear interactions help caregivers manage appointments, access
+              important documents, and expand their support network with ease.
+            </p>
+          </TwoColumnRow>
+
+          {/* UI-6 */}
+          <ShowcaseImage
+            src={ui6}
+            alt="Autistem LLM records upload menu, mobile document scanner camera view, and scanned page preview screens"
+          />
+
+          {/* Section 9 — Document Management */}
+          <TwoColumnRow heading="Simplifying Document Management">
+            <p>
+              A simplified document upload experience allows caregivers to{' '}
+              <strong className="font-semibold text-[#1E1D1B]">
+                scan, preview, and organize important records
+              </strong>{' '}
+              directly within the platform.
+            </p>
+            <p>
+              The guided workflow reduces unnecessary steps and makes managing child-related documents
+              more convenient.
+            </p>
+          </TwoColumnRow>
+
+          {/* Section 10 — Structured Daily Care */}
+          <TwoColumnRow heading="Supporting Structured Daily Care">
+            <p>
+              Autistem LLM brings daily routines, behavioral observations, scheduling, records, and
+              caregiver collaboration into{' '}
+              <strong className="font-semibold text-[#1E1D1B]">
+                one connected caregiving experience.
+              </strong>
+            </p>
+            <p>
+              Through structured workflows, intuitive navigation, and accessible information, the design
+              aims to{' '}
+              <strong className="font-semibold text-[#1E1D1B]">
+                reduce cognitive load and simplify everyday caregiving responsibilities,
+              </strong>{' '}
+              allowing caregivers to focus more on their child’s needs.
+            </p>
+          </TwoColumnRow>
+
+          {/* Section 11 — Product Impact */}
+          <TwoColumnRow heading="Product Impact">
+            <p>
+              My design contributions transformed complex caregiving requirements into a{' '}
+              <strong className="font-semibold text-[#1E1D1B]">
+                structured, intuitive, and connected digital experience.
+              </strong>
+            </p>
+            <p>
+              Centralized caregiving workflows, visual relationship mapping, and reusable design
+              components established a consistent foundation for everyday care management.
+            </p>
+            <p>
+              Collaboration with the development team supported{' '}
+              <strong className="font-semibold text-[#1E1D1B]">
+                design consistency, structured implementation, and efficient developer handoff.
+              </strong>
+            </p>
+          </TwoColumnRow>
+
+          {/* UI-7 */}
+          <ShowcaseImage
+            src={ui7}
+            alt="Autistem LLM notifications list, emergency SOS countdown triggered screen, and SOS sent emergency contacts screen"
+          />
+
+          {/* Section 12 — Critical Moments */}
+          <TwoColumnRow heading="Supporting Caregivers During Critical Moments">
+            <p>
+              The emergency SOS experience is designed to provide caregivers with{' '}
+              <strong className="font-semibold text-[#1E1D1B]">
+                quick access to essential support during critical situations.
+              </strong>
+            </p>
+            <p>
+              Prominent emergency actions, clear visual hierarchy, and simplified interactions aim to
+              reduce confusion when immediate assistance is needed.
+            </p>
+          </TwoColumnRow>
+
+          {/* UI-8 */}
+          <ShowcaseImage
+            src={ui8}
+            alt="Autistem LLM upload document form, admin settings profile, and child profile summary screens"
+          />
+
+          {/* Section 13 — Conclusion */}
+          <TwoColumnRow heading="Conclusion">
+            <p>
+              Working on Autistem LLM strengthened my understanding of{' '}
+              <strong className="font-semibold text-[#1E1D1B]">
+                empathy-driven design, accessibility, and simplifying complex user journeys.
+              </strong>
+            </p>
+            <p>
+              This project taught me how to translate real-world caregiving challenges into thoughtful
+              digital experiences while balancing user needs, product requirements, and technical
+              feasibility.
+            </p>
+            <p>
+              I learned that{' '}
+              <strong className="font-semibold text-[#1E1D1B]">
+                meaningful design goes beyond visual aesthetics — it reduces complexity and supports
+                people in their everyday lives.
+              </strong>
+            </p>
+          </TwoColumnRow>
+        </div>
+      </main>
     </div>
   );
 };

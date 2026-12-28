@@ -1,4 +1,4 @@
-import { Routes, Route } from 'react-router-dom';
+import { Route, useLocation } from 'react-router-dom';
 import PageTransition from './components/PageTransition';
 import Navigation from './components/Navigation';
 import Hero from './sections/Hero';
@@ -12,21 +12,32 @@ import ScrollToTop from './components/ScrollToTop';
 
 function Home() {
   return (
-    <div className="min-h-screen font-sans text-gray-900 selection:bg-yellow-200 bg-[#F8F7F4] md:bg-[#F8F7F4]">
+    <main className="min-h-screen font-sans text-[#101111] selection:bg-[#DCEFF5] bg-[#F7FAFA]">
       <Hero />
       <SelectedWork />
-    </div>
+    </main>
   );
 }
 
 function App() {
-  // Global footer should always be rendered to span 100vw
+  const location = useLocation();
+  const isHome = location.pathname === '/';
+  const isLightSurface =
+    isHome ||
+    location.pathname === '/work/autistem' ||
+    location.pathname === '/work/wealthified' ||
+    location.pathname === '/work/home-maintenance' ||
+    location.pathname === '/about';
 
   return (
-    <div className="flex flex-col bg-[#F8F7F4] md:bg-[#F8F7F4] overflow-x-hidden">
+    <div
+      className={`flex flex-col overflow-x-clip ${
+        isLightSurface ? 'bg-[#F7FAFA]' : 'bg-[#F8F7F4] md:bg-[#F8F7F4]'
+      }`}
+    >
       <ScrollToTop />
       <Navigation />
-      <div className="pt-[80px]">
+      <div className={isHome ? '' : 'pt-[88px]'}>
         <PageTransition>
           <Route path="/" element={<Home />} />
           <Route path="/work/wealthified" element={<WealthifiedCaseStudy />} />

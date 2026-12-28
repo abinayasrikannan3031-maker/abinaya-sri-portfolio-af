@@ -1,7 +1,67 @@
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useState, useEffect } from 'react';
 import { FaBars, FaTimes } from 'react-icons/fa';
-import { motion } from 'framer-motion';
+import spiralLogo from '../assets/homepage/Spiral - logo.png';
+
+const ArrowUpRight = ({ className = 'w-3.5 h-3.5' }) => (
+  <svg
+    viewBox="0 0 16 16"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    aria-hidden="true"
+    className={className}
+  >
+    <path
+      d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5"
+      stroke="currentColor"
+      strokeWidth="1.75"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+  </svg>
+);
+
+const ActiveUnderline = () => (
+  <span
+    aria-hidden="true"
+    className="absolute left-0 right-0 -bottom-[8px] flex items-center gap-[3px]"
+  >
+    <span className="h-[3.5px] flex-1 rounded-full bg-[#3B261C]" />
+    <span className="h-[4px] w-[4px] shrink-0 rounded-full bg-[#3B261C]" />
+  </span>
+);
+
+const OrganicBrandBackdrop = () => (
+  <svg
+    viewBox="0 0 180 62"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    aria-hidden="true"
+    preserveAspectRatio="none"
+    className="pointer-events-none absolute inset-0 w-full h-full overflow-visible"
+    style={{
+      filter: 'drop-shadow(0 8px 18px rgba(59, 38, 28, 0.08)) drop-shadow(0 2px 6px rgba(59, 38, 28, 0.04))',
+    }}
+  >
+    <defs>
+      <linearGradient id="brand-soft-surface" x1="0" y1="0" x2="180" y2="62" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stopColor="#D4E8D7" stopOpacity="0.82" />
+        <stop offset="100%" stopColor="#DCEFF5" stopOpacity="0.82" />
+      </linearGradient>
+    </defs>
+    <path
+      d="M32 5C51 5 67 11 93 11C118 11 135 9 152 12C167 14.5 175 23 175 33.5C175 44.5 165 53 147 52C128 51 112 47 87 49.5C64 52 50 57 32 57C14 57 5 46 5 31C5 16 14 5 32 5Z"
+      fill="url(#brand-soft-surface)"
+      stroke="#FFFFFF"
+      strokeOpacity="1"
+      strokeWidth="0.5"
+      vectorEffect="non-scaling-stroke"
+    />
+  </svg>
+);
+
+const RESUME_URL = '/resume/ABINAYA%20SRI%20KB_%20Resume.pdf';
+const WHATSAPP_URL = 'https://wa.me/917010933667';
 
 export default function Navigation() {
   const location = useLocation();
@@ -9,177 +69,189 @@ export default function Navigation() {
   const [activeSection, setActiveSection] = useState('');
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
-  const handleWorkClick = (e) => {
-    e.preventDefault();
-    handleMobileNavClick(); // close mobile menu if open
-    if (location.pathname === '/') {
-      const workEl = document.getElementById('work');
-      if (workEl) workEl.scrollIntoView({ behavior: 'smooth' });
-    } else {
-      navigate('/');
-      setTimeout(() => {
-        const workEl = document.getElementById('work');
-        if (workEl) workEl.scrollIntoView({ behavior: 'smooth' });
-      }, 100);
-    }
-  };
-
-  useEffect(() => {
-    // Initial route-based defaults before scrolling kicks in
-    const initTimer = setTimeout(() => {
-      if (location.pathname.startsWith('/work')) {
-        setActiveSection('work');
-      } else if (location.pathname === '/about') {
-        setActiveSection('about');
-      } else {
-        setActiveSection('');
-      }
-    }, 0);
-
-    // Use Intersection Observer for highly performant scroll spying
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const key = entry.target.getAttribute('data-nav-key');
-            if (key) setActiveSection(key);
-          }
-        });
-      },
-      {
-        root: null,
-        rootMargin: '-30% 0px -30% 0px', // Triggers when element is in the middle 40% of the screen
-      }
-    );
-
-    const elementsToObserve = [];
-
-    // Check for Work section
-    const workEl = document.getElementById('work');
-    if (workEl) {
-      workEl.setAttribute('data-nav-key', 'work');
-      elementsToObserve.push(workEl);
-    }
-
-    // Check for About section (if it exists as an anchor on page)
-    const aboutEl = document.getElementById('about');
-    if (aboutEl) {
-      aboutEl.setAttribute('data-nav-key', 'about');
-      elementsToObserve.push(aboutEl);
-    }
-
-    // Check for Resume section (if it exists as an anchor)
-    const resumeEl = document.getElementById('resume');
-    if (resumeEl) {
-      resumeEl.setAttribute('data-nav-key', 'resume');
-      elementsToObserve.push(resumeEl);
-    }
-
-    // Check for Footer to trigger Let's Talk active state
-    const footerEl = document.querySelector('footer');
-    if (footerEl) {
-      footerEl.setAttribute('data-nav-key', 'lets-talk');
-      elementsToObserve.push(footerEl);
-    }
-
-    elementsToObserve.forEach(el => observer.observe(el));
-
-    // Handle clearing active state when scrolling back up to the Hero section on Home page
-    const handleScroll = () => {
-      if (window.scrollY < window.innerHeight * 0.3 && location.pathname === '/') {
-        setActiveSection('');
-      }
-    };
-    window.addEventListener('scroll', handleScroll);
-    const scrollTimer = setTimeout(() => handleScroll(), 0);
-
-    return () => {
-      elementsToObserve.forEach(el => observer.unobserve(el));
-      observer.disconnect();
-      clearTimeout(initTimer);
-      clearTimeout(scrollTimer);
-      window.removeEventListener('scroll', handleScroll);
-    };
-  }, [location.pathname]);
-
-  const getLinkClasses = (sectionKey) => {
-    // Retain the exact mobile layout fixes and structural layout we built previously
-    const baseClasses = "min-h-[44px] min-w-[44px] flex items-center justify-center md:min-h-0 md:min-w-0 md:block p-2 md:p-0 -m-2 md:m-0 transition-all duration-[250ms] active:-translate-y-[2px] md:active:translate-y-0 text-[14px] font-normal";
-    const isActive = activeSection === sectionKey;
-
-    if (isActive) {
-      return `${baseClasses} text-[#7D7871]`;
-    } else {
-      return `${baseClasses} text-[#7D7871] hover:text-[#2C2A28]`;
-    }
-  };
-
   const handleMobileNavClick = () => {
     setIsMenuOpen(false);
   };
 
+  const handleWorkClick = (e) => {
+    e.preventDefault();
+    handleMobileNavClick();
+    setActiveSection('work');
+    if (location.pathname === '/') {
+      const workEl = document.getElementById('work');
+      if (workEl) workEl.scrollIntoView({ behavior: 'smooth' });
+    } else {
+      navigate('/#work');
+    }
+  };
+
+  useEffect(() => {
+    const updateActiveState = () => {
+      if (location.pathname.startsWith('/work')) {
+        setActiveSection('work');
+        return;
+      }
+      if (location.pathname === '/about') {
+        setActiveSection('about');
+        return;
+      }
+      if (location.pathname === '/') {
+        const workEl = document.getElementById('work');
+        const isAtOrPastWork = workEl
+          ? workEl.getBoundingClientRect().top <= window.innerHeight * 0.45
+          : window.scrollY >= window.innerHeight * 0.65;
+        setActiveSection(isAtOrPastWork ? 'work' : '');
+        return;
+      }
+      setActiveSection('');
+    };
+
+    const initTimer = setTimeout(updateActiveState, 0);
+
+    if (location.pathname !== '/') {
+      return () => clearTimeout(initTimer);
+    }
+
+    window.addEventListener('scroll', updateActiveState, { passive: true });
+    window.addEventListener('resize', updateActiveState, { passive: true });
+
+    return () => {
+      clearTimeout(initTimer);
+      window.removeEventListener('scroll', updateActiveState);
+      window.removeEventListener('resize', updateActiveState);
+    };
+  }, [location.pathname]);
+
+  const getDesktopLinkClasses = (key) => {
+    const isActive = activeSection === key;
+    return [
+      'relative text-[15px] leading-none transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3B261C] rounded-sm whitespace-nowrap',
+      isActive
+        ? 'font-semibold text-[#101111]'
+        : 'font-normal text-[#2C2A28] hover:text-[#3B261C]',
+    ].join(' ');
+  };
+
+  const getMobileLinkClasses = (key) => {
+    const isActive = activeSection === key;
+    return [
+      'relative min-h-[44px] w-fit mx-auto px-1 flex items-center justify-center text-[15px] leading-none transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3B261C] rounded-sm',
+      isActive
+        ? 'font-semibold text-[#101111]'
+        : 'font-normal text-[#2C2A28] hover:text-[#3B261C]',
+    ].join(' ');
+  };
+
   return (
-    <motion.nav
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ duration: 0.5, ease: "easeOut" }}
-      className="fixed top-0 left-0 right-0 z-[9999] w-full h-[80px] flex items-center"
-      style={{ background: 'linear-gradient(180deg, #FAFAFA 0%, #F5F5F5 100%)' }}
-    >
-      <div className="w-full max-w-[1920px] mx-auto px-6 md:px-[80px] py-[24px] flex flex-row items-center justify-between relative">
-        <Link to="/" className="w-auto flex items-center justify-start gap-3 cursor-pointer" onClick={() => { window.scrollTo(0, 0); handleMobileNavClick(); }}>
-          <motion.picture 
-            whileHover={{ rotate: 3, scale: 1.05 }}
-            transition={{ duration: 0.3 }}
-            className="flex items-center justify-center"
-          >
-            <source srcSet="/logo.svg" type="image/svg+xml" />
-            <motion.img 
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-              src="/logo.png" 
-              alt="Abinaya Sri Logo" 
-              className="w-[32px] h-[32px] md:w-[40px] md:h-[40px] object-contain animate-[spin_10s_linear_infinite]" 
-            />
-          </motion.picture>
+    <header className="fixed top-[20px] left-0 right-0 z-[9999] pointer-events-none">
+      <nav
+        aria-label="Primary navigation"
+        className="w-full max-w-[1920px] mx-auto px-4 sm:px-6 md:px-10 lg:px-[48px] xl:px-[60px] flex items-center justify-between gap-4"
+      >
+        {/* Left Independent Floating Organic Brand Container */}
+        <Link
+          to="/"
+          onClick={() => {
+            if (location.pathname === '/') {
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+            handleMobileNavClick();
+          }}
+          aria-label="It's abii. home"
+          className="pointer-events-auto relative inline-flex w-fit items-center gap-[10px] h-[52px] md:h-[56px] pl-[18px] md:pl-[20px] pr-[22px] md:pr-[24px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3B261C] rounded-full"
+        >
+          <OrganicBrandBackdrop />
+          <img
+            src={spiralLogo}
+            alt=""
+            width="32"
+            height="31"
+            className="relative z-10 w-[30px] h-[30px] md:w-[32px] md:h-[32px] object-contain animate-spiral-slow shrink-0"
+          />
+          <span className="relative z-10 text-[15px] md:text-[16px] leading-none tracking-[-0.01em] italic select-none whitespace-nowrap">
+            <span className="font-normal text-[#555555]">It&apos;s </span>
+            <span className="font-semibold text-[#2C2A28]">abii.</span>
+          </span>
         </Link>
 
-        {/* Desktop Navigation */}
-        <div className="hidden md:flex flex-row justify-end items-center gap-[40px] w-auto">
-          <a href="/#work" onClick={handleWorkClick} className={getLinkClasses('work')}>Work</a>
-          <Link to="/about" className={getLinkClasses('about')}>About</Link>
-          <a href="/resume/Abinaya_Sri_Resume.jpg" target="_blank" rel="noopener noreferrer" className={getLinkClasses('resume')}>Resume</a>
-          <a href="https://wa.me/917010933667" target="_blank" rel="noopener noreferrer" className={getLinkClasses('lets-talk')}>Let's talk</a>
+        {/* Right Independent Floating Navigation Container (Desktop & Tablet) */}
+        <div className="pointer-events-auto relative hidden md:flex items-center h-[52px] md:h-[56px] pl-6 lg:pl-7 pr-2 gap-[24px] lg:gap-[28px] bg-[#DCEFF5]/70 backdrop-blur-md border border-white/95 shadow-[0_8px_24px_rgba(59,38,28,0.08),0_2px_8px_rgba(59,38,28,0.04)] rounded-full">
+          <a href="/#work" onClick={handleWorkClick} className={getDesktopLinkClasses('work')}>
+            Work
+            {activeSection === 'work' && <ActiveUnderline />}
+          </a>
+          <Link to="/about" className={getDesktopLinkClasses('about')}>
+            About
+            {activeSection === 'about' && <ActiveUnderline />}
+          </Link>
+          <a
+            href={RESUME_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={getDesktopLinkClasses('resume')}
+          >
+            Resume
+          </a>
+          <a
+            href={WHATSAPP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group/talk inline-flex items-center justify-center gap-1.5 h-[38px] md:h-[40px] px-4 lg:px-5 rounded-full bg-[#3B261C] hover:bg-[#4D3326] text-white text-[14px] lg:text-[15px] font-medium leading-none transition-colors duration-200 whitespace-nowrap focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3B261C]"
+          >
+            <span>Let&apos;s talk</span>
+            <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover/talk:translate-x-0.5 group-hover/talk:-translate-y-0.5" />
+          </a>
         </div>
 
-        {/* Mobile Hamburger Button */}
-        <div className="md:hidden flex items-center">
+        {/* Right Independent Floating Menu Trigger (Mobile) */}
+        <div className="pointer-events-auto md:hidden relative">
           <button
+            type="button"
             onClick={() => setIsMenuOpen(!isMenuOpen)}
-            className="text-[#7D7871] hover:text-[#2C2A28] text-[24px] focus:outline-none transition-colors duration-300 p-2 -mr-2"
-            aria-label="Toggle Navigation Menu"
+            aria-label={isMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={isMenuOpen}
+            className="w-[52px] h-[52px] rounded-full bg-[#DCEFF5]/75 backdrop-blur-md border border-white/95 shadow-[0_8px_24px_rgba(59,38,28,0.08),0_2px_8px_rgba(59,38,28,0.04)] text-[#3B261C] text-[20px] flex items-center justify-center transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3B261C]"
           >
             {isMenuOpen ? <FaTimes /> : <FaBars />}
           </button>
-        </div>
-      </div>
 
-      {/* Mobile Navigation Dropdown */}
-      {isMenuOpen && (
-        <motion.div 
-          initial={{ opacity: 0, y: -10 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -10 }}
-          transition={{ duration: 0.3 }}
-          className="absolute top-[80px] left-0 w-full bg-[#F5F5F5] shadow-lg border-t border-gray-200 md:hidden flex flex-col items-center py-6 gap-6 z-[9998]"
-        >
-          <a href="/#work" onClick={handleWorkClick} className={getLinkClasses('work')}>Work</a>
-          <Link to="/about" onClick={handleMobileNavClick} className={getLinkClasses('about')}>About</Link>
-          <a href="/resume/Abinaya_Sri_Resume.jpg" target="_blank" rel="noopener noreferrer" onClick={handleMobileNavClick} className={getLinkClasses('resume')}>Resume</a>
-          <a href="https://wa.me/917010933667" target="_blank" rel="noopener noreferrer" onClick={handleMobileNavClick} className={getLinkClasses('lets-talk')}>Let's talk</a>
-        </motion.div>
-      )}
-    </motion.nav>
+          {isMenuOpen && (
+            <div className="absolute right-0 top-[62px] w-[220px] p-4 bg-[#DCEFF5]/92 backdrop-blur-md border border-white/95 shadow-[0_12px_32px_rgba(59,38,28,0.12),0_4px_12px_rgba(59,38,28,0.06)] rounded-[24px] flex flex-col items-stretch gap-1">
+              <a href="/#work" onClick={handleWorkClick} className={getMobileLinkClasses('work')}>
+                <span className="relative">
+                  Work
+                  {activeSection === 'work' && <ActiveUnderline />}
+                </span>
+              </a>
+              <Link to="/about" onClick={handleMobileNavClick} className={getMobileLinkClasses('about')}>
+                <span className="relative">
+                  About
+                  {activeSection === 'about' && <ActiveUnderline />}
+                </span>
+              </Link>
+              <a
+                href={RESUME_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={handleMobileNavClick}
+                className={getMobileLinkClasses('resume')}
+              >
+                Resume
+              </a>
+              <a
+                href={WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={handleMobileNavClick}
+                className="mt-2 inline-flex items-center justify-center gap-1.5 h-[40px] px-4 rounded-full bg-[#3B261C] hover:bg-[#4D3326] text-white text-[15px] font-medium leading-none transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3B261C]"
+              >
+                <span>Let&apos;s talk</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </a>
+            </div>
+          )}
+        </div>
+      </nav>
+    </header>
   );
 }
